@@ -1,7 +1,7 @@
 from capture import capture_images
 from preprocess import preprocess_images
 from stitch import test_matching, test_alignment, stitch_images
-
+from viewer import view_panorama
 
 def main():
     while True:
@@ -12,6 +12,7 @@ def main():
         print("4. Align images")
         print("5. Stitch images")
         print("6. Run full processing pipeline")
+        print("7. View panorama")
         print("0. Exit")
 
         choice = input("\nSelect an option: ").strip()
@@ -46,6 +47,8 @@ def main():
                 print("\nPipeline completed successfully!")
             else:
                 print("\nPipeline failed during stitching.")
+        elif choice == "7":
+            view_panorama()
 
         elif choice == "0":
             print("Program closed.")

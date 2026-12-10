@@ -18,7 +18,11 @@ def preprocess_images():
     if not image_files:
         print("No images found.")
         return []
-
+    
+    # Clear old results so they never mix with the new batch
+    for old in OUTPUT_DIR.glob("*.jpg"):
+        old.unlink()
+    
     processed_images = []
 
     for index, file in enumerate(image_files, start=1):
